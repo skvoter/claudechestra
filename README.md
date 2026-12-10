@@ -36,7 +36,7 @@ More in [how it works](docs/how-it-works.md).
 ## Status
 
 A personal project, in active development, **macOS only**:
-- core 0.1.2 and monitoring 0.1.1 are released;
+- core 0.1.2 and monitoring 0.1.2 are released;
 - the first add-on module is being built.
 
 The core API for modules may still change until it's declared stable, after the second module ships. Expect rough edges.
@@ -45,14 +45,22 @@ The core API for modules may still change until it's declared stable, after the 
 
 You need a Mac, [uv](https://docs.astral.sh/uv/), `git`, an [Anthropic API key](https://console.anthropic.com/settings/keys) and a private GitHub repo for your notes.
 
-Follow [getting started](docs/getting-started.md). It takes about 30 minutes, from an empty repo to a first finished task and the daemon running at login.
+Create an empty private repo for your notes, then run:
+
+```sh
+uvx --from git+https://github.com/skvoter/claudechestra@main claudechestra-setup
+```
+
+It installs the core and the modules you pick, writes the config, stores your API key in the Keychain, clones the vault and checks everything with `claudechestra doctor`. Run it again at any time: what's already set up is left alone.
+
+[Getting started](docs/getting-started.md) explains each step, the options, the first task and running the daemon at login, plus the same install done by hand.
 
 ## Repositories
 
 | Repo | What it is | Status |
 |---|---|---|
 | [claudechestra-core](https://github.com/skvoter/claudechestra-core) | The daemon, the CLI (`run`, `doctor`) and the safety limits; comes with the built-in `notes` module | 0.1.2 |
-| [claudechestra-monitoring](https://github.com/skvoter/claudechestra-monitoring) | Read-only dashboard and JSON API on `127.0.0.1`: is the daemon up, what's running, what's waiting for you, what failed | 0.1.1 |
+| [claudechestra-monitoring](https://github.com/skvoter/claudechestra-monitoring) | Read-only dashboard and JSON API on `127.0.0.1`: is the daemon up, what's running, what's waiting for you, what failed | 0.1.2 |
 | [claudechestra-audio-mastering](https://github.com/skvoter/claudechestra-audio-mastering) | `audio_mastering` module: master exported bounces with `ffmpeg` | in development |
 | `claudechestra-os-routines` | macOS chores: organise folders into new ones, disk reports, project backups | planned |
 | `claudechestra-telegram` | Telegram messages when a plan is ready or a run finishes | planned |

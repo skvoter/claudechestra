@@ -135,14 +135,18 @@ def _dry_run(home: Path, config: Path, pyproject: str, config_new: str, vault_pa
     return 0
 
 
+GUIDE = "https://github.com/skvoter/claudechestra/blob/main/docs/getting-started.md"
+
+
 def _next_steps(home: Path, config: Path) -> None:
     claudechestra = home / ".venv" / "bin" / "claudechestra"
     typer.echo(
         "\nNext:\n"
-        f"  1. Write a first task: see docs/getting-started.md, step 6. Run one cycle with\n"
+        "  1. Write a first task (getting started, step 6) and run one cycle with\n"
         f"     {claudechestra} run --once --config {config}\n"
-        "  2. Start the daemon at login with launchd: follow core's deploy/README.md with\n"
-        f"     __CORE__ = {home}\n"
+        "  2. Start the daemon at login with launchd, with __CORE__ = "
+        f"{home}:\n"
+        f"     {GUIDE}#quick-start-with-claudechestra-setup\n"
         "  3. Add a module later: run setup again with --module <id>."
     )
 
