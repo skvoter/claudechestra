@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from claudechestra_setup.adapters import SubprocessRunner
+from claudechestra_setup.ports import CommandOutcome
 from claudechestra_setup.steps import LAYOUT, vault
 from tests.fakes import FakeRunner, ScriptedPrompter
 
@@ -91,3 +92,14 @@ def test_failed_clone_is_reported(tmp_path: Path) -> None:
 
     assert result.status == "failed"
     assert not (tmp_path / "Vault").exists()
+
+
+def test_failed_layout_commit_is_reported_with_a_hint(tmp_path: Path) -> None:
+    runner = FakeRunner({("git", "commit"): CommandOutcome(1, "Author identity unknown")})
+
+    result = vault(tmp_path / "Vault", "https://x/v.git", runner, ScriptedPrompter(), True)
+
+    assert result.status == "failed"
+    assert "Author identity unknown" in result.detail
+    assert ("git", "push", "-u", "origin", "HEAD") not in runner.argvs()
+    assert result.hint is not None

@@ -79,3 +79,11 @@ def test_missing_enabled_compares_with_an_existing_config() -> None:
     assert missing_enabled(existing, ["notes", "audio_mastering"]) == ["audio_mastering"]
     assert missing_enabled('vault = "~/V"\n', ["notes"]) == ["notes"]
     assert missing_enabled("not = [valid toml", ["notes"]) == ["notes"]
+
+
+def test_vault_from_config_reads_the_vault_setting() -> None:
+    from claudechestra_setup.plan import vault_from_config
+
+    assert vault_from_config('vault = "~/Notes"\n') == "~/Notes"
+    assert vault_from_config('enabled_modules = ["notes"]\n') is None
+    assert vault_from_config("vault = [broken") is None

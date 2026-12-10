@@ -61,3 +61,12 @@ def missing_enabled(existing_config: str, wanted: Sequence[str]) -> list[str]:
     except tomllib.TOMLDecodeError:
         enabled = []
     return [i for i in wanted if i not in enabled]
+
+
+def vault_from_config(existing_config: str) -> str | None:
+    """The ``vault`` setting of an existing config, or None if it has none or is unreadable."""
+    try:
+        value = tomllib.loads(existing_config).get("vault")
+    except tomllib.TOMLDecodeError:
+        return None
+    return value if isinstance(value, str) else None
