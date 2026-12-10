@@ -10,7 +10,7 @@ This repository is the entry point: overview, getting started, links to every Cl
 |---|---|
 | [claudechestra-core](https://github.com/skvoter/claudechestra-core) | The daemon, CLI and library: plan → approve → execute over task notes |
 | [claudechestra-monitoring](https://github.com/skvoter/claudechestra-monitoring) | Read-only status API and dashboard |
-| [claudechestra-audio-mastering](https://github.com/skvoter/claudechestra-audio-mastering) | `audio` module: master exported bounces with `ffmpeg` |
+| [claudechestra-audio-mastering](https://github.com/skvoter/claudechestra-audio-mastering) | `audio_mastering` module: master exported bounces with `ffmpeg` |
 
 ## Licence
 

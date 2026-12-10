@@ -32,7 +32,7 @@ Specs: `../claudechestra-develop/specs/core.md` (CLI, config), `module-contract.
   - `<home>/.venv/bin/claudechestra` is a stable path for launchd later.
 
 **Which modules can be chosen.** A packaged `catalog.toml` lists the official modules. Each entry has:
-- `id`, `name`, `repo`, `ref` (release tag), `description`;
+- `id` (the module id from its manifest, e.g. `audio_mastering` for the repo `claudechestra-audio-mastering`; ids match `^[a-z][a-z0-9_]*$`), `name`, `repo`, `ref` (release tag), `description`;
 - `system_requirements` (e.g. `ffmpeg`), shown as a hint.
 
 Core and monitoring are entries with their own kind. The catalog is the one source for "what exists and at which version". A test checks that every catalog entry is in the README's repo table.
@@ -74,7 +74,7 @@ tests/
 ### CLI
 
 `claudechestra-setup [OPTIONS]`, interactive by default:
-- `--module ID` (repeatable): modules to install. Without it, ask, listing the catalog with descriptions and system requirements.
+- `--module ID` (repeatable, module ids such as `audio_mastering`): modules to install. Without it, ask, listing the catalog with descriptions and system requirements.
 - `--monitoring / --no-monitoring`.
 - `--vault PATH` (default `~/Vault`) and `--vault-url URL`.
 - `--home PATH` (default `~/.local/share/claudechestra`) and `--config PATH` (default `~/.config/claudechestra/config.toml`), so tests and the throwaway test vault never touch real paths.
@@ -94,7 +94,7 @@ tests/
 ### Tests to write first
 
 - `plan.py`:
-  - The pyproject for core only, core + audio, and + monitoring: git URLs pinned to the catalog refs.
+  - The pyproject for core only, core + `audio_mastering`, and + monitoring: git URLs pinned to the catalog refs.
   - The config text round-trips through `tomllib`, has exactly `vault` and `enabled_modules`, and escapes a vault path with quotes or spaces.
 - `catalog.py`: the packaged catalog loads. Rejected: a duplicate id, a ref that is not a tag, a repo outside `github.com/skvoter/`. [Guess] Only first-party modules in the catalog for now.
 - `steps.py`, with the fakes and `tmp_path`:
@@ -119,7 +119,7 @@ tests/
 - A live run on the owner's Mac completes, with:
   - `--home` and `--config` in a temp folder;
   - `--vault-url` set to `skvoter/claudechestra-vault-test`, never the real vault;
-  - core + audio;
+  - core + `audio_mastering`;
   - `doctor` showing no `✗`.
   Then a second run reports every step as already done. Record it in the PR.
 - A PR into `develop` that lists the `[Guess]` items (install-home path, vault layout copy, first-party-only catalog).
