@@ -13,7 +13,12 @@ Minutes later the same note holds a plan to approve:
 status: planned
 ---
 ## Plan
-1. notes.write_note (risk: write): writes KB/notes/Beat tape ideas.md
+**Summary:** 1 step: notes.write_note.
+
+### Step 1: `notes.write_note`
+- **Risk:** write
+- **Outputs:**
+  - `KB/notes/Beat tape ideas.md`
 ```
 
 Change `status: planned` to `approved`, push, and it runs.

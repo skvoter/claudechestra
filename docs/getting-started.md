@@ -30,6 +30,8 @@ git branch -M main
 git push -u origin main
 ```
 
+`git clone` warns that you cloned an empty repository; that's expected.
+
 **Check:** `git -C ~/Vault status` says your branch is up to date with `origin/main`.
 
 To use the vault from the iPhone, see [working from the iPhone](how-it-works.md#working-from-the-iphone). On the Mac you can open `~/Vault` in Obsidian; the Obsidian Git plugin can commit and push your edits for you.
@@ -43,7 +45,7 @@ cd claudechestra-core
 make install
 ```
 
-**Check:** `uv run claudechestra --version` prints `0.1.2`.
+**Check:** `uv run claudechestra --version` prints `claudechestra 0.1.2`.
 
 Run every `uv run claudechestra …` command below from this folder.
 
@@ -119,7 +121,7 @@ cd ~/claudechestra/claudechestra-core && uv run claudechestra run --once
 cd ~/Vault && git pull
 ```
 
-**Check:** the task note says `status: done`, and its `## Result` links the new note in `KB/notes/` and the run log in `Agent/Logs/`.
+**Check:** the task note says `status: done`. Its `## Result` lists the new note in `KB/notes/` and links the run log in `Agent/Logs/`.
 
 ## 7. Run it in the background
 

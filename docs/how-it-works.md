@@ -70,13 +70,23 @@ Write a note with three ideas for the next beat tape, tagged music.
 
 ## Plan
 <!-- plan:start -->
-1. notes.write_note (risk: write)
-   - title: Beat tape ideas
-   - writes: KB/notes/Beat tape ideas.md
+**Summary:** 1 step: notes.write_note.
+
+### Step 1: `notes.write_note`
+- **Risk:** write
+- **Inputs:**
+  - `title`: `"Beat tape ideas"`
+  - `body`: `"# Beat tape ideas\n\n1. …"`
+  - `tags`: `["music"]`
+- **Outputs:**
+  - `KB/notes/Beat tape ideas.md`
+- **Commands:** none
+
+<!-- plan:data {…} -->
 <!-- plan:end -->
 ```
 
-Each step names the skill, its inputs, the files it will write and its risk level.
+Each step names the skill, its exact inputs, the files it will write, the commands it will run and its risk level. The hidden `plan:data` line holds the same plan in a form the core reads back when you approve it.
 
 ### 3. You approve, reject or re-plan
 
