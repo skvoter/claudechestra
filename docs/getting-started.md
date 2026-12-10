@@ -1,8 +1,8 @@
 # Getting started
 
-This guide installs Claudechestra on a Mac step by step: a vault, the core, a first task, the background agent, and optionally monitoring. It takes about 30 minutes. Each step ends with a **Check** that tells you it worked.
+This guide installs Claudechestra on a Mac: a vault, the core, a first task, the background agent, and optionally monitoring. The quick start does most of it with one command. The step-by-step path takes about 30 minutes. Each step ends with a **Check** that tells you it worked.
 
-Versions used here: core **0.1.2** (tag `v0.1.2`) and monitoring **0.1.1** (tag `v0.1.1`). To understand what you are installing first, read [how it works](how-it-works.md).
+Versions used here: core **0.1.2** (tag `v0.1.2`) and monitoring **0.1.2** (tag `v0.1.2`). To understand what you are installing first, read [how it works](how-it-works.md).
 
 ## Requirements
 
@@ -13,6 +13,55 @@ Versions used here: core **0.1.2** (tag `v0.1.2`) and monitoring **0.1.1** (tag 
 - An [Anthropic API key](https://console.anthropic.com/settings/keys). Planning a task costs a few small API calls.
 
 The examples put the code in `~/claudechestra/` and the vault in `~/Vault`. Any other folders work if you change the paths everywhere.
+
+## Quick start with `claudechestra-setup`
+
+First create an empty private repo on GitHub for your vault, for example with `gh repo create my-vault --private`. Then run:
+
+```sh
+uvx --from git+https://github.com/skvoter/claudechestra@main claudechestra-setup
+```
+
+Setup asks which modules to install, whether to add monitoring, where to clone the vault and from which URL, and for your API key if the Keychain doesn't have it yet. Then it:
+
+- installs the core, plus the modules and monitoring you chose, into `~/.local/share/claudechestra/`, pinned in a `uv.lock`;
+- writes `~/.config/claudechestra/config.toml` if you don't have one, with the built-in `notes` module enabled. An existing config is never changed;
+- stores the API key in the Keychain;
+- clones your vault into `~/Vault`, and adds the `Agent/` folders if the repo is empty;
+- runs `claudechestra doctor`.
+
+Each step prints `✓` (done), `·` (already there), `!` (warning) or `✗` (failed, with a hint). Setup stops at the first failure. Fix it and run setup again: steps that are already done are skipped.
+
+| Option | Does |
+|---|---|
+| `--module ID` | Install a module (repeatable) |
+| `--monitoring` / `--no-monitoring` | Install monitoring or not, without asking |
+| `--vault PATH`, `--vault-url URL` | Where to clone the vault, and from where |
+| `--yes` | Ask nothing; use the options and defaults |
+| `--dry-run` | Show what would happen, change nothing |
+| `--upgrade` | Move everything to the latest releases |
+
+**Check:** setup's last step is `· doctor: No failures.` (`doctor` itself ends with `all checks passed`, or `0 failures` plus warnings).
+
+After setup, the `claudechestra` command is `~/.local/share/claudechestra/.venv/bin/claudechestra`:
+
+- **First task:** follow [step 6](#6-run-a-first-task), using `~/.local/share/claudechestra/.venv/bin/claudechestra` wherever it says `uv run claudechestra`.
+- **Run it in the background:** install the launchd agent from the core's plist template:
+  ```sh
+  mkdir -p ~/Library/Logs/claudechestra ~/Library/LaunchAgents
+  curl -fsSL https://raw.githubusercontent.com/skvoter/claudechestra-core/v0.1.2/deploy/com.claudechestra.core.plist \
+    | sed -e "s|__HOME__|$HOME|g" -e "s|__CORE__|$HOME/.local/share/claudechestra|g" \
+    > ~/Library/LaunchAgents/com.claudechestra.core.plist
+  plutil -lint ~/Library/LaunchAgents/com.claudechestra.core.plist
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.claudechestra.core.plist
+  ```
+  Then check it as in [step 7](#7-run-it-in-the-background). Monitoring's template works the same way, with `__MONITORING__` set to `$HOME/.local/share/claudechestra`.
+- **Add a module:** run setup again with `--module <id>`. Don't `uv pip install` into the install folder: the next setup run removes anything it didn't install.
+- **Update:** run setup with `--upgrade`, then restart the agent with `launchctl kickstart -k gui/$(id -u)/com.claudechestra.core`.
+
+## Step by step, by hand
+
+This is what setup does, as manual steps. Follow them if you want to see every part, or to run the core from a git checkout.
 
 ## 1. Create the vault
 
@@ -163,17 +212,15 @@ The first module, [claudechestra-audio-mastering](https://github.com/skvoter/cla
 
 ```sh
 cd ~/claudechestra
-git clone --branch v0.1.1 https://github.com/skvoter/claudechestra-monitoring.git
+git clone --branch v0.1.2 https://github.com/skvoter/claudechestra-monitoring.git
 cd claudechestra-monitoring
 make install
 make run
 ```
 
-It reads the same `config.toml`. Open <http://127.0.0.1:8765/> while it runs, and stop it with Ctrl-C. To start it at login, follow the [monitoring deploy README](https://github.com/skvoter/claudechestra-monitoring/blob/v0.1.1/deploy/README.md).
+It reads the same `config.toml`. Open <http://127.0.0.1:8765/> while it runs, and stop it with Ctrl-C. To start it at login, follow the [monitoring deploy README](https://github.com/skvoter/claudechestra-monitoring/blob/v0.1.2/deploy/README.md).
 
 **Check:** the dashboard shows the daemon as up.
-
-Monitoring 0.1.1 was built against core 0.1.1. It shows health, runs and errors, but it **doesn't list task notes in the dated `Agent/Tasks/<YYYY-MM-DD>/` folders** that core 0.1.2 creates. The next monitoring release fixes this.
 
 ## When something goes wrong
 
