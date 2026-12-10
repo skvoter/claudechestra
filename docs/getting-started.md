@@ -41,7 +41,7 @@ Each step prints `✓` (done), `·` (already there), `!` (warning) or `✗` (fai
 | `--dry-run` | Show what would happen, change nothing |
 | `--upgrade` | Move everything to the latest releases |
 
-**Check:** setup ends with `doctor` reporting `0 failures`.
+**Check:** setup's last step is `· doctor: No failures.` (`doctor` itself ends with `all checks passed`, or `0 failures` plus warnings).
 
 After setup, the `claudechestra` command is `~/.local/share/claudechestra/.venv/bin/claudechestra`:
 
