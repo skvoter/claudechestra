@@ -40,7 +40,7 @@ Nothing is committed to `main` directly.
 
 - `uvx --refresh --from git+https://github.com/skvoter/claudechestra@main claudechestra-setup --dry-run --yes ...` runs from `main` and prints the plan.
 - The GitHub repo page shows the new README.
-- The release "Source code" archive contains no `.development/`. That holds only for the sdist; GitHub's archive includes every tracked file, as in the other repos. Check what the other repos do and match it.
+- The release "Source code" archive contains no `.development/`: add `.gitattributes` with `.development export-ignore`, as core and monitoring do.
 
 ### Specs (`claudechestra-develop`)
 
