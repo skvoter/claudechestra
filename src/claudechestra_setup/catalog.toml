@@ -1,0 +1,25 @@
+# The official Claudechestra repos setup can install. `ref = "main"` is each repo's latest
+# release; the install home's uv.lock pins the exact commit. A `vX.Y.Z` tag holds one back.
+
+[core]
+id = "core"
+name = "claudechestra-core"
+repo = "skvoter/claudechestra-core"
+ref = "main"
+description = "The daemon, the CLI and the safety limits, with the built-in notes module"
+
+[monitoring]
+id = "monitoring"
+name = "claudechestra-monitoring"
+repo = "skvoter/claudechestra-monitoring"
+ref = "main"
+description = "Read-only dashboard and JSON API on 127.0.0.1"
+
+# Add-on modules, added here once they have a release:
+# [[modules]]
+# id = "audio_mastering"                       # the module id from its manifest
+# name = "claudechestra-audio-mastering"       # the distribution name
+# repo = "skvoter/claudechestra-audio-mastering"
+# ref = "main"
+# description = "Master exported bounces with ffmpeg"
+# system_requirements = ["ffmpeg"]
