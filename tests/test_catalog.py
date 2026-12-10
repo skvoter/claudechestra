@@ -20,8 +20,11 @@ description = "Dashboard"
 """
 
 
-def module(id_: str = "audio_mastering", repo: str = "skvoter/claudechestra-audio-mastering",
-           ref: str = "main") -> str:
+def module(
+    id_: str = "audio_mastering",
+    repo: str = "skvoter/claudechestra-audio-mastering",
+    ref: str = "main",
+) -> str:
     return f"""
 [[modules]]
 id = "{id_}"

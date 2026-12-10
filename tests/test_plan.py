@@ -17,7 +17,9 @@ AUDIO = (
     "claudechestra-audio-mastering @ "
     "git+https://github.com/skvoter/claudechestra-audio-mastering@main"
 )
-MONITORING = "claudechestra-monitoring @ git+https://github.com/skvoter/claudechestra-monitoring@main"
+MONITORING = (
+    "claudechestra-monitoring @ git+https://github.com/skvoter/claudechestra-monitoring@main"
+)
 
 
 def deps(text: str) -> list[str]:
@@ -52,9 +54,7 @@ def test_home_pyproject_is_stable_for_the_same_selection() -> None:
     )
 
 
-@pytest.mark.parametrize(
-    "vault", ["~/Vault", '/Users/me/My "Notes" Vault', "/Users/me/Заметки"]
-)
+@pytest.mark.parametrize("vault", ["~/Vault", '/Users/me/My "Notes" Vault', "/Users/me/Заметки"])
 def test_config_text_round_trips(vault: str) -> None:
     data = tomllib.loads(config_text(Path(vault), ["notes", "audio_mastering"]))
 
